@@ -14,7 +14,7 @@
     --pink-dark: #e878a0;
     --pink-light: #fff0f5;
     --yellow: #ffdc70;
-    --yellow-dark: #e9b93f;
+    --yellow-dark: #d9a72d;
     --brown: #745044;
 }
 
@@ -57,8 +57,6 @@ body {
     to { opacity: 1; }
 }
 
-/* GENERAL DECORATIONS */
-
 .decor {
     position: absolute;
     font-size: 30px;
@@ -71,22 +69,7 @@ body {
     50% { transform: translateY(-15px) rotate(8deg); }
 }
 
-.sun {
-    position: absolute;
-    width: 95px;
-    height: 95px;
-    border-radius: 50%;
-    background: #ffe68e;
-    top: 8%;
-    right: 10%;
-    box-shadow: 0 0 45px #ffe9a9;
-}
-
-/* CAT SVG */
-
-.cat-svg {
-    overflow: visible;
-}
+/* CAT ANIMATIONS */
 
 .tail {
     transform-origin: 145px 145px;
@@ -128,6 +111,7 @@ body {
     border-radius: 30px;
     font-size: 13px;
     font-weight: 700;
+    cursor: pointer;
     box-shadow: 0 5px 15px #e9a1b333;
     transition: .3s;
 }
@@ -156,12 +140,21 @@ body {
     background: var(--pink-dark);
 }
 
-/* =========================
-   SLIDE 1 - FLOWER DELIVERY
-========================= */
+/* SLIDE 1 */
 
 #slide1 {
     background: linear-gradient(135deg,#fff0f5,#fff9dc);
+}
+
+.sun {
+    position: absolute;
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: #ffe68e;
+    top: 8%;
+    right: 10%;
+    box-shadow: 0 0 45px #ffe9a9;
 }
 
 .intro-title {
@@ -263,9 +256,7 @@ body {
     to { transform: rotate(-5deg) translateY(-5px); }
 }
 
-/* =========================
-   SLIDE 2 - MISSING YOU
-========================= */
+/* SLIDE 2 */
 
 #slide2 {
     background: linear-gradient(150deg,#ffeaf1,#fff4d6);
@@ -282,12 +273,7 @@ body {
     font-family: 'Fredoka',sans-serif;
     font-size: clamp(28px,5vw,42px);
     color: var(--pink-dark);
-    margin-bottom: 10px;
-}
-
-.sad-content .subtitle {
-    font-size: 14px;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
 }
 
 .sad-cat {
@@ -313,77 +299,7 @@ body {
     color: var(--pink-dark);
 }
 
-/* =========================
-   SPEECH BUBBLES
-========================= */
-
-.speech-bubble {
-    position: relative;
-    width: fit-content;
-    max-width: min(440px, 90%);
-    min-width: 210px;
-    min-height: 90px;
-    padding: 18px 25px;
-    border: 3px solid var(--pink-dark);
-    border-radius: 50%;
-    background: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    box-shadow: 0 7px 18px #e99ab533;
-    transition: opacity .3s;
-}
-
-.speech-bubble::after {
-    content: '';
-    position: absolute;
-    bottom: -18px;
-    left: 35px;
-    width: 23px;
-    height: 23px;
-    background: white;
-    border-right: 3px solid var(--pink-dark);
-    border-bottom: 3px solid var(--pink-dark);
-    transform: rotate(35deg) skew(10deg);
-    border-radius: 0 0 5px 0;
-}
-
-.speech-bubble.pink {
-    border-color: var(--pink-dark);
-}
-
-.speech-bubble.yellow {
-    border-color: var(--yellow-dark);
-    box-shadow: 0 7px 18px #e9c64b33;
-}
-
-.speech-bubble.yellow::after {
-    border-color: var(--yellow-dark);
-}
-
-.speech-bubble strong {
-    font-family: 'Fredoka',sans-serif;
-    font-size: 13px;
-    color: var(--pink-dark);
-    margin-bottom: 5px;
-}
-
-.speech-bubble.yellow strong {
-    color: #c49524;
-}
-
-.speech-bubble p {
-    font-weight: 700;
-    color: #745044;
-    font-size: clamp(13px,2vw,17px);
-    line-height: 1.4;
-}
-
-/* =========================
-   SLIDE 3 - CONVERSATION
-========================= */
+/* SLIDE 3 */
 
 #slide3 {
     background: linear-gradient(#fff0f5,#fff9e8);
@@ -430,7 +346,7 @@ body {
 
 .dialogue-area {
     position: absolute;
-    top: 8%;
+    top: 9%;
     width: 90%;
     max-width: 650px;
     display: flex;
@@ -448,9 +364,79 @@ body {
     width: 100%;
 }
 
-.dialogue-area .speech-bubble {
-    min-height: 100px;
-    padding: 18px 35px;
+.speech-bubble {
+    position: relative;
+    width: fit-content;
+    max-width: min(440px,90%);
+    min-width: 210px;
+    min-height: 95px;
+    padding: 19px 30px;
+    border: 3px solid var(--pink-dark);
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 7px 18px #e99ab533;
+    transition: opacity .3s;
+}
+
+/* PINK CAT ARROW */
+
+.speech-bubble.pink::after {
+    content: '';
+    position: absolute;
+    bottom: -17px;
+    left: 35px;
+    width: 22px;
+    height: 22px;
+    background: white;
+    border-right: 3px solid var(--pink-dark);
+    border-bottom: 3px solid var(--pink-dark);
+    transform: rotate(35deg) skew(10deg);
+    border-radius: 0 0 5px 0;
+}
+
+/* YELLOW CAT ARROW */
+
+.speech-bubble.yellow {
+    border-color: var(--yellow-dark);
+    box-shadow: 0 7px 18px #e9c64b33;
+}
+
+.speech-bubble.yellow::after {
+    content: '';
+    position: absolute;
+    bottom: -17px;
+    right: 35px;
+    left: auto;
+    width: 22px;
+    height: 22px;
+    background: white;
+    border-right: 3px solid var(--yellow-dark);
+    border-bottom: 3px solid var(--yellow-dark);
+    transform: rotate(35deg) skew(10deg);
+    border-radius: 0 0 5px 0;
+}
+
+.speech-bubble strong {
+    font-family: 'Fredoka',sans-serif;
+    font-size: 13px;
+    color: var(--pink-dark);
+    margin-bottom: 5px;
+}
+
+.speech-bubble.yellow strong {
+    color: #c49524;
+}
+
+.speech-bubble p {
+    font-weight: 700;
+    color: #745044;
+    font-size: clamp(13px,2vw,17px);
+    line-height: 1.4;
 }
 
 .couple {
@@ -466,9 +452,7 @@ body {
     height: 185px;
 }
 
-/* =========================
-   SLIDE 4 - BICYCLE DATE
-========================= */
+/* SLIDE 4 */
 
 #slide4 {
     background: linear-gradient(160deg,#fff0f5,#fff5d4);
@@ -544,9 +528,7 @@ body {
     100% { transform: translateY(-500px) rotate(40deg); opacity: 0; }
 }
 
-/* =========================
-   SLIDE 5 - MONTHVERSARY
-========================= */
+/* SLIDE 5 */
 
 #slide5 {
     background: linear-gradient(145deg,#fff0f5,#fff4cf);
@@ -586,7 +568,6 @@ body {
     align-items: flex-end;
     justify-content: center;
     height: 260px;
-    gap: 0;
 }
 
 .cake-cat {
@@ -662,6 +643,47 @@ body {
     font-size: 18px;
 }
 
+/* RED BALLOONS */
+
+.red-balloons {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.red-balloon {
+    position: absolute;
+    bottom: -150px;
+    font-size: 48px;
+    animation: redBalloonFly 9s linear infinite;
+}
+
+.red-balloon::after {
+    content: '';
+    position: absolute;
+    width: 1px;
+    height: 55px;
+    background: #c88c83;
+    left: 50%;
+    top: 42px;
+}
+
+@keyframes redBalloonFly {
+    0% {
+        transform: translateY(0) rotate(-8deg);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    50% { transform: translateY(-50vh) rotate(8deg); }
+    90% { opacity: 1; }
+    100% {
+        transform: translateY(-115vh) rotate(-8deg);
+        opacity: 0;
+    }
+}
+
 .cake-message {
     position: absolute;
     bottom: 8%;
@@ -670,11 +692,10 @@ body {
     font-family: 'Fredoka',sans-serif;
     color: #d98ba3;
     font-size: 19px;
+    z-index: 5;
 }
 
-/* =========================
-   SLIDE 6 - BIG HUG
-========================= */
+/* SLIDE 6 */
 
 #slide6 {
     background: linear-gradient(145deg,#fff0f5,#fff7d9);
@@ -772,7 +793,7 @@ body {
     z-index: 10;
 }
 
-/* MOBILE */
+/* RESPONSIVE */
 
 @media(max-width:600px) {
     .walker-cat { width: 135px; }
@@ -788,34 +809,59 @@ body {
     .bike-rider { width: 350px; }
 
     .cake-cat { width: 120px; height: 150px; }
-    .cake { transform: scale(.8); margin-left: -5px; margin-right: -5px; }
+    .cake {
+        transform: scale(.8);
+        margin-left: -5px;
+        margin-right: -5px;
+    }
+
+    .red-balloon { font-size: 38px; }
 
     .hug-cat { width: 140px; height: 160px; }
+
     @keyframes comeFromLeft {
         0% { left: -160px; }
         60%,100% { left: calc(50% - 125px); }
     }
+
     @keyframes comeFromRight {
         0% { right: -160px; }
         60%,100% { right: calc(50% - 125px); }
     }
 
-    .navigation { bottom: 12px; gap: 8px; }
-    .nav-btn { padding: 9px 13px; font-size: 11px; }
+    .navigation {
+        bottom: 12px;
+        gap: 8px;
+    }
+
+    .nav-btn {
+        padding: 9px 13px;
+        font-size: 11px;
+    }
+
     .dot { width: 7px; height: 7px; }
     .dot.active { width: 17px; }
 }
+
+@media(max-height:650px) {
+    .sad-cat { width: 160px; height: 160px; }
+    .cake-scene { height: 200px; }
+    .anniversary-content h1 { font-size: clamp(30px,5vw,48px); }
+    .couple { bottom: 23%; }
+    .bench { bottom: 19%; }
+    .dialogue-area { top: 10%; }
+    .hug-stage { bottom: 15%; }
+}
+
 </style>
 </head>
 
 <body>
 
-<!-- SVG CAT COLLECTION -->
+<!-- CAT SVG COLLECTION -->
 
 <svg width="0" height="0" style="position:absolute">
 <defs>
-
-<!-- WHITE CAT WITH PINK BOW -->
 
 <g id="pinkCat">
 
@@ -823,7 +869,6 @@ body {
         fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
 
     <ellipse cx="88" cy="140" rx="48" ry="45" fill="#fff"/>
-
     <ellipse cx="62" cy="174" rx="23" ry="12" fill="#fff"/>
     <ellipse cx="110" cy="174" rx="23" ry="12" fill="#fff"/>
 
@@ -858,15 +903,12 @@ body {
 
 </g>
 
-<!-- CHUBBY YELLOW CAT -->
-
 <g id="yellowCat">
 
     <path d="M129 146 Q166 145 159 111 Q156 98 173 100"
         fill="none" stroke="#ffd66d" stroke-width="16" stroke-linecap="round"/>
 
     <ellipse cx="88" cy="140" rx="56" ry="49" fill="#ffd66d"/>
-
     <ellipse cx="58" cy="175" rx="25" ry="13" fill="#ffd66d"/>
     <ellipse cx="113" cy="175" rx="25" ry="13" fill="#ffd66d"/>
 
@@ -893,12 +935,13 @@ body {
         stroke="#b9a5a0" stroke-width="1.5" fill="none"/>
 
 </g>
+
 </defs>
 </svg>
 
 <div class="slides">
 
-<!-- ================= SLIDE 1 ================= -->
+<!-- SLIDE 1 -->
 
 <section class="slide active" id="slide1">
 
@@ -921,9 +964,7 @@ body {
         <div class="balloon">🎈</div>
         <div class="bouquet">💐🌻</div>
 
-        <div class="flag">
-            I Love U Kace 💛
-        </div>
+        <div class="flag">I Love U Kace 💛</div>
 
         <svg class="cat-svg walker-cat" viewBox="0 0 180 190">
             <use href="#pinkCat"/>
@@ -937,7 +978,7 @@ body {
 
 </section>
 
-<!-- ================= SLIDE 2 ================= -->
+<!-- SLIDE 2 -->
 
 <section class="slide" id="slide2">
 
@@ -948,8 +989,7 @@ body {
 
     <div class="sad-content">
 
-        <h1>Someone is missing you...</h1>
-        <p class="subtitle">Ada seseorang yang lagi kangen banget nih 🥺</p>
+        <h1>Alin Lagi Kangen...</h1>
 
         <svg class="cat-svg sad-cat" viewBox="0 0 180 190">
 
@@ -977,7 +1017,7 @@ body {
 
 </section>
 
-<!-- ================= SLIDE 3 ================= -->
+<!-- SLIDE 3 -->
 
 <section class="slide" id="slide3">
 
@@ -1015,7 +1055,7 @@ body {
 
 </section>
 
-<!-- ================= SLIDE 4 ================= -->
+<!-- SLIDE 4 -->
 
 <section class="slide" id="slide4">
 
@@ -1100,9 +1140,18 @@ body {
 
 </section>
 
-<!-- ================= SLIDE 5 ================= -->
+<!-- SLIDE 5 -->
 
 <section class="slide" id="slide5">
+
+    <div class="red-balloons">
+        <div class="red-balloon" style="left:5%;animation-delay:0s">🎈</div>
+        <div class="red-balloon" style="left:18%;animation-delay:3s">🎈</div>
+        <div class="red-balloon" style="left:35%;animation-delay:1s">🎈</div>
+        <div class="red-balloon" style="left:55%;animation-delay:4s">🎈</div>
+        <div class="red-balloon" style="left:73%;animation-delay:2s">🎈</div>
+        <div class="red-balloon" style="left:90%;animation-delay:5s">🎈</div>
+    </div>
 
     <div class="decor" style="top:12%;left:10%">💗</div>
     <div class="decor" style="top:20%;right:12%">🌻</div>
@@ -1126,11 +1175,9 @@ body {
             </svg>
 
             <div class="cake">
-
                 <div class="candle"></div>
                 <div class="cake-top"></div>
                 <div class="cake-base"></div>
-
             </div>
 
             <svg class="cat-svg cake-cat right" viewBox="0 0 180 190">
@@ -1151,7 +1198,7 @@ body {
 
 </section>
 
-<!-- ================= SLIDE 6 ================= -->
+<!-- SLIDE 6 -->
 
 <section class="slide" id="slide6">
 
@@ -1216,9 +1263,7 @@ body {
 
 <script>
 
-// ===========================
 // SLIDE NAVIGATION
-// ===========================
 
 let currentSlide = 0;
 
@@ -1240,7 +1285,6 @@ function showSlide(index) {
     } else {
         stopDialogue();
     }
-
 }
 
 function nextSlide() {
@@ -1251,10 +1295,7 @@ function previousSlide() {
     showSlide(currentSlide - 1);
 }
 
-
-// ===========================
-// SLIDE 3 - DIALOGUE
-// ===========================
+// DIALOGUE ANIMATION
 
 const conversations = [
 
@@ -1310,7 +1351,6 @@ function showDialogue() {
     }, 350);
 
     dialogueIndex = (dialogueIndex + 1) % conversations.length;
-
 }
 
 function startDialogue() {
@@ -1322,20 +1362,15 @@ function startDialogue() {
     showDialogue();
 
     dialogueTimer = setInterval(showDialogue, 4000);
-
 }
 
 function stopDialogue() {
 
     clearInterval(dialogueTimer);
     clearTimeout(dialogueTimeout);
-
 }
 
-
-// ===========================
 // INITIALIZE
-// ===========================
 
 showSlide(0);
 
